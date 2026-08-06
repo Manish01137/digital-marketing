@@ -1,0 +1,41 @@
+.item {
+  border-bottom: 1px solid var(--border);
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding: 1.5rem 0;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  color: var(--text-primary);
+  font-family: var(--font-satoshi);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.icon {
+  flex-shrink: 0;
+  color: var(--red-primary);
+  transition: transform 0.3s ease;
+}
+
+.iconOpen {
+  transform: rotate(45deg);
+}
+
+.answer {
+  overflow: hidden;
+}
+
+.answerInner {
+  padding-bottom: 1.5rem;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
