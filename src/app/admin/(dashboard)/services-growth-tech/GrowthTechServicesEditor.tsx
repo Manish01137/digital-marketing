@@ -130,7 +130,7 @@ export default function GrowthTechServicesEditor({
         />
       </AdminSection>
 
-      <AdminSection title="Why Choose Emberyx for Growth & Tech">
+      <AdminSection title="Why Choose Glowrithm Media for Growth & Tech">
         <RepeatableListEditor
           table="value_blocks"
           items={whyChooseBlocks}

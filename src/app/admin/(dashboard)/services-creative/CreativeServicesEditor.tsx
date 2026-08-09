@@ -125,7 +125,7 @@ export default function CreativeServicesEditor({
         />
       </AdminSection>
 
-      <AdminSection title="Why Choose Emberyx for Creative">
+      <AdminSection title="Why Choose Glowrithm Media for Creative">
         <RepeatableListEditor
           table="value_blocks"
           items={whyChooseBlocks}

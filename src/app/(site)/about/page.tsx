@@ -30,8 +30,8 @@ export default async function AboutPage() {
   return (
     <>
       <PageHero
-        badgeText={hero?.badge_text ?? "About Emberyx"}
-        headline={hero?.headline ?? "We're Emberyx."}
+        badgeText={hero?.badge_text ?? "About Glowrithm Media"}
+        headline={hero?.headline ?? "We're Glowrithm Media."}
         subheadline={hero?.subheadline}
         backgroundImageUrl={hero?.background_image_url}
         ctaPrimaryText={hero?.cta_primary_text}

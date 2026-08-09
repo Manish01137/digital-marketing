@@ -1,4 +1,4 @@
--- Emberyx — v2 migration
+-- Glowrithm Media — v2 migration
 -- Run this against the EXISTING live project (already has v1 schema + seed
 -- data from this morning). Extends tables in place rather than dropping them
 -- — chosen deliberately so nothing already seeded gets lost. Run once in the
@@ -51,7 +51,7 @@ alter table process_steps rename column heading to title;
 alter table process_steps add column if not exists icon_name text;
 
 -- ── site_settings: agency name (nav/logo alt) + contact form recipient ────
-alter table site_settings add column if not exists agency_name text default 'Emberyx';
+alter table site_settings add column if not exists agency_name text default 'Glowrithm Media';
 alter table site_settings add column if not exists contact_form_recipient_email text;
 
 -- ── faqs ────────────────────────────────────────────────────────────────────

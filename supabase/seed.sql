@@ -1,4 +1,4 @@
--- Emberyx — seed data
+-- Glowrithm Media — seed data
 -- Placeholder copy throughout: everything here is admin-editable and meant
 -- to be replaced once the client approves final messaging, real client
 -- logos/testimonials, and a founder photo. Run after schema.sql.
@@ -8,7 +8,7 @@ insert into site_settings (logo_url, phone, email, address, working_hours, insta
 values (
   null,
   '+91 98765 43210',
-  'hello@emberyx.com',
+  'hello@glowrithmmedia.com',
   'Placeholder Address, Gurugram, Haryana, India',
   'Mon – Sat, 10:00 AM – 7:00 PM IST',
   '#',
@@ -21,8 +21,8 @@ values (
 
 -- ── page_hero ──────────────────────────────────────────────────────────────
 insert into page_hero (page_key, headline, subheadline, cta_primary_text, cta_secondary_text, background_image_url, background_video_url, tile_creative_image_url, tile_creative_label, tile_growth_image_url, tile_growth_label) values
-('home', 'Emberyx — We Build Brands That Move.', 'Creative content and growth technology, under one roof.', 'Book a Free Strategy Call', 'View Our Work', '/images/hero-poster.jpg', '/videos/hero-bg.mp4', '/images/tile-creative.jpg', 'Creative & Content', '/images/tile-growth-tech.jpg', 'Growth & Technology'),
-('about', E'We\'re Emberyx.', 'A social media marketing agency built to move brands forward — one launch, one campaign, one result at a time.', 'Book a Free Strategy Call', null, '/images/about-hero.jpg', null, null, null, null, null),
+('home', 'Glowrithm Media — We Build Brands That Move.', 'Creative content and growth technology, under one roof.', 'Book a Free Strategy Call', 'View Our Work', '/images/hero-poster.jpg', '/videos/hero-bg.mp4', '/images/tile-creative.jpg', 'Creative & Content', '/images/tile-growth-tech.jpg', 'Growth & Technology'),
+('about', E'We\'re Glowrithm Media.', 'A social media marketing agency built to move brands forward — one launch, one campaign, one result at a time.', 'Book a Free Strategy Call', null, '/images/about-hero.jpg', null, null, null, null, null),
 ('services-creative', 'Creative & Content', 'Everything a brand needs to look, sound, and feel unmistakably itself.', 'Book a Free Strategy Call', null, '/images/services-creative-hero.jpg', null, null, null, null, null),
 ('services-growth-tech', 'Growth & Technology', 'The systems, ads, and platforms that turn attention into revenue.', 'Book a Free Strategy Call', null, '/images/services-growth-tech-hero.jpg', null, null, null, null, null),
 ('portfolio', 'Our Work', E'A look at what we\'ve built, launched, and grown for brands like yours.', null, null, null, null, null, null, null, null),
@@ -44,7 +44,7 @@ insert into stats (page_key, label, number, suffix, sort_order) values
 
 -- ── testimonials (placeholder — replace with real client quotes) ──────────
 insert into testimonials (name, role, avatar_url, quote, rating, sort_order) values
-('Client Name', 'Founder, Placeholder Brand', null, 'Working with Emberyx changed how our brand shows up online. Replace this with a real client quote before launch.', 5, 1),
+('Client Name', 'Founder, Placeholder Brand', null, 'Working with Glowrithm Media changed how our brand shows up online. Replace this with a real client quote before launch.', 5, 1),
 ('Client Name', 'Marketing Lead, Placeholder Co.', null, 'Placeholder testimonial text — swap in real feedback once available. The team was responsive and the results spoke for themselves.', 5, 2),
 ('Client Name', 'CEO, Placeholder Ventures', null, 'Another placeholder quote. This is where a genuine client testimonial and rating will go once approved.', 4, 3),
 ('Client Name', 'Founder, Placeholder Studio', null, 'Placeholder copy for the testimonials grid — edit via the admin panel once real reviews come in.', 5, 4);
@@ -111,9 +111,9 @@ insert into approach_blocks (icon, heading, description, sort_order) values
 -- ── about_content (singleton) ───────────────────────────────────────────────
 insert into about_content (story_heading, story_text, story_image_url, mission_text) values (
   'How We Started',
-  E'Placeholder story copy. Emberyx started with a simple idea: most agencies split creative and performance into two disconnected teams, and brands pay the price for it. Replace this paragraph with the real founding story via the admin panel.',
+  E'Placeholder story copy. Glowrithm Media started with a simple idea: most agencies split creative and performance into two disconnected teams, and brands pay the price for it. Replace this paragraph with the real founding story via the admin panel.',
   '/images/about-story.jpg',
-  'Placeholder mission statement — describe what Emberyx is trying to change about how brands grow online.'
+  'Placeholder mission statement — describe what Glowrithm Media is trying to change about how brands grow online.'
 );
 
 -- ── process_steps (Creative Services → "Process") ──────────────────────────

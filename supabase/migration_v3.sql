@@ -1,4 +1,4 @@
--- Emberyx — v3 migration
+-- Glowrithm Media — v3 migration
 -- Adds admin-editable brand color + font selection to site_settings.
 -- Run once in the Supabase SQL Editor. Defaults match the current hardcoded
 -- theme exactly, so nothing changes visually until the admin edits them in

@@ -1,11 +1,11 @@
--- Emberyx — v2 seed additions
+-- Glowrithm Media — v2 seed additions
 -- Run AFTER migration_v2.sql. Populates every new field/table with placeholder
 -- content (same "swap before launch" spirit as the v1 seed) so nothing in v2
 -- renders empty. Existing v1 rows are UPDATEd in place, never replaced.
 
 -- ── page_hero: badges (all 6 pages) ────────────────────────────────────────
 update page_hero set badge_text = 'Social Media Growth Agency' where page_key = 'home';
-update page_hero set badge_text = 'About Emberyx' where page_key = 'about';
+update page_hero set badge_text = 'About Glowrithm Media' where page_key = 'about';
 update page_hero set badge_text = 'Creative & Content' where page_key = 'services-creative';
 update page_hero set badge_text = 'Growth & Technology' where page_key = 'services-growth-tech';
 update page_hero set badge_text = 'Our Work' where page_key = 'portfolio';
@@ -14,7 +14,7 @@ update page_hero set badge_text = 'Get In Touch' where page_key = 'contact';
 -- ── page_hero: Home "Value Prop" block (asymmetric image composition) ─────
 update page_hero set
   intro_heading = 'We''re Not Just Another Agency',
-  intro_text = E'Emberyx started with a simple idea: most agencies split creative and performance into two disconnected teams, and brands pay the price for it.\n\nWe built Emberyx to close that gap — one team, one dashboard, one accountable partner for everything from the reel you post today to the ad spend you scale next quarter.',
+  intro_text = E'Glowrithm Media started with a simple idea: most agencies split creative and performance into two disconnected teams, and brands pay the price for it.\n\nWe built Glowrithm Media to close that gap — one team, one dashboard, one accountable partner for everything from the reel you post today to the ad spend you scale next quarter.',
   intro_image_url = '/images/valueprop-main.jpg',
   intro_image_float_left_url = '/images/valueprop-float-left.jpg',
   intro_image_float_right_url = '/images/valueprop-float-right.jpg',
@@ -36,7 +36,7 @@ where page_key = 'services-growth-tech';
 
 -- ── testimonials: company + featured (matched by original v1 quote text) ──
 update testimonials set company = 'Placeholder Brand', featured = true
-  where quote like 'Working with Emberyx changed how our brand shows up online%';
+  where quote like 'Working with Glowrithm Media changed how our brand shows up online%';
 update testimonials set company = 'Placeholder Co.'
   where quote like 'Placeholder testimonial text — swap in real feedback%';
 update testimonials set company = 'Placeholder Ventures'
@@ -72,7 +72,7 @@ update trust_logos set alt_text = 'Halcyon' where image_url = '/images/trust/hal
 update about_content set careers_teaser_text = 'Want to build the next big thing with us?';
 
 -- ── site_settings: agency name safety net ──────────────────────────────────
-update site_settings set agency_name = 'Emberyx' where agency_name is null;
+update site_settings set agency_name = 'Glowrithm Media' where agency_name is null;
 
 -- ── value_blocks: About → Mission & Vision ─────────────────────────────────
 insert into value_blocks (page_key, block_type, icon_name, title, description, sort_order) values
@@ -120,7 +120,7 @@ insert into faqs (page_key, question, answer, sort_order) values
 ('home', 'How fast can we get started?', 'Most engagements kick off within a week of signing — we start with a discovery call to map your goals before any content or campaigns go live.', 1),
 ('home', 'Do you work with brands outside India?', 'Yes — we work with clients across time zones and run most collaboration async, with weekly syncs.', 2),
 ('home', 'What''s the minimum contract length?', 'We work month-to-month after an initial 3-month ramp-up period, since creative and performance both need a few weeks to find their rhythm.', 3),
-('home', 'Can you handle both creative and paid ads for us?', 'That''s exactly the point of Emberyx — one team covers both, so your creative is built with performance in mind from the start.', 4);
+('home', 'Can you handle both creative and paid ads for us?', 'That''s exactly the point of Glowrithm Media — one team covers both, so your creative is built with performance in mind from the start.', 4);
 
 insert into faqs (page_key, question, answer, sort_order) values
 ('services-creative', 'How many pieces of content do we get per month?', 'It depends on the package — we scope this together based on your posting cadence and platform mix during onboarding.', 1),

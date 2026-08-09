@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Emberyx — Social Media Marketing Agency",
+  title: "Glowrithm Media — Social Media Marketing Agency",
   description:
-    "Emberyx builds brands that move — creative content and growth technology, under one roof.",
+    "Glowrithm Media builds brands that move — creative content and growth technology, under one roof.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

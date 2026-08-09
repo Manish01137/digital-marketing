@@ -22,7 +22,7 @@ const siteLinks = [
 
 export default async function Footer() {
   const siteSettings = await getSiteSettings();
-  const agencyName = siteSettings?.agency_name ?? "Emberyx";
+  const agencyName = siteSettings?.agency_name ?? "Glowrithm Media";
 
   return (
     <footer className="border-t border-bordercustom bg-bgsecondary">

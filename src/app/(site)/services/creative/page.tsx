@@ -70,13 +70,13 @@ export default async function CreativeServicesPage() {
         ))}
       </section>
 
-      {/* Why Choose Emberyx for Creative */}
+      {/* Why Choose Glowrithm Media for Creative */}
       {whyChooseBlocks.length > 0 && (
         <section className="border-y border-bordercustom bg-bgsecondary px-6 py-24 md:px-10">
           <div className="mx-auto max-w-7xl">
-            <Badge>Why Emberyx</Badge>
+            <Badge>Why Glowrithm Media</Badge>
             <h2 className="mt-5 font-heading text-3xl font-bold text-textprimary md:text-4xl">
-              Why Choose Emberyx for Creative
+              Why Choose Glowrithm Media for Creative
             </h2>
             <ScrollReveal stagger className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {whyChooseBlocks.map((block) => (

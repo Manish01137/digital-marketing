@@ -17,7 +17,7 @@ export default function GlobalEditor({ siteSettings }: { siteSettings: SiteSetti
       <AdminSection title="Agency Name" description="Used for the logo wordmark (when no logo image is set), footer, and page titles.">
         <EditableTextField
           label="Agency name"
-          initialValue={siteSettings.agency_name ?? "Emberyx"}
+          initialValue={siteSettings.agency_name ?? "Glowrithm Media"}
           onSave={async (v) => updateField("site_settings", siteSettings.id, "agency_name", v)}
         />
       </AdminSection>

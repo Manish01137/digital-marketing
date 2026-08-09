@@ -15,7 +15,7 @@ interface ChatMessage {
 
 const uid = () => Math.random().toString(36).slice(2);
 
-const GREETING = "Hey — I'm the Emberyx assistant. What can I help you with?";
+const GREETING = "Hey — I'm the Glowrithm Media assistant. What can I help you with?";
 
 export default function ChatWidget() {
   const router = useRouter();
@@ -105,16 +105,16 @@ export default function ChatWidget() {
             exit={{ opacity: 0, y: 20, scale: 0.96 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
             role="dialog"
-            aria-label="Emberyx chat assistant"
+            aria-label="Glowrithm Media chat assistant"
             className="fixed right-6 bottom-24 z-50 flex h-130 w-90 max-w-[calc(100vw-3rem)] flex-col overflow-hidden rounded-2xl border border-bordercustom bg-bgsecondary shadow-2xl shadow-black/60"
           >
             <div className="flex items-center gap-3 border-b border-bordercustom bg-bgcard px-5 py-4">
               <div className="flex h-9 w-9 items-center justify-center rounded-full bg-redprimary/15 font-heading font-bold text-redprimary">
-                E
+                G
               </div>
               <div>
                 <p className="font-heading text-sm font-bold text-textprimary">
-                  Emberyx Assistant
+                  Glowrithm Media Assistant
                 </p>
                 <p className="flex items-center gap-1.5 text-xs text-textsecondary">
                   <span className="h-1.5 w-1.5 rounded-full bg-green-500" /> Usually replies

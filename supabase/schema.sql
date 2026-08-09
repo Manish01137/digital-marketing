@@ -1,4 +1,4 @@
--- Emberyx — Supabase schema
+-- Glowrithm Media — Supabase schema
 -- Run this once against a fresh Supabase project (SQL Editor, or `supabase db push`).
 
 create extension if not exists "pgcrypto";

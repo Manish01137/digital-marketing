@@ -68,7 +68,7 @@ export default async function Home() {
           </ScrollReveal>
           <ScrollReveal delay={0.05}>
             <h1 className="mt-5 max-w-3xl font-heading text-5xl font-black leading-[1.05] text-textprimary sm:text-6xl md:text-7xl">
-              {hero?.headline ?? "Emberyx — We Ignite Brands That Dominate."}
+              {hero?.headline ?? "Glowrithm Media — We Ignite Brands That Dominate."}
             </h1>
           </ScrollReveal>
           <ScrollReveal delay={0.1}>
@@ -287,7 +287,7 @@ export default async function Home() {
         <section className="mx-auto max-w-7xl px-6 py-24 md:px-10">
           {whyChooseBlocks.length > 0 && (
             <>
-              <Badge>Why Emberyx</Badge>
+              <Badge>Why Glowrithm Media</Badge>
               <h2 className="mt-5 font-heading text-3xl font-bold text-textprimary md:text-4xl">
                 Built Different. Built to Perform.
               </h2>

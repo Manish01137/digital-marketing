@@ -73,7 +73,7 @@ export default async function ContactPage() {
               <div className="aspect-4/3 overflow-hidden rounded-2xl border border-bordercustom">
                 <iframe
                   src={mapSrc}
-                  title="Emberyx location"
+                  title="Glowrithm Media location"
                   className="h-full w-full grayscale invert-[0.92] contrast-[1.1]"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"

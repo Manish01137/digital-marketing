@@ -1,8 +1,8 @@
 @AGENTS.md
 
-# Emberyx — Agency Website + Admin Panel
+# Glowrithm Media — Agency Website + Admin Panel
 
-Marketing site (6 pages) + custom admin panel for Emberyx, a social media marketing agency (client: Shailendra Singh). **v2**: black-dominant theme with red primary + yellow secondary accent, styled to closely mirror ganesyx.com's animation/interaction patterns (dual-direction CSS marquees, mega-menu with hover-swap thumbnail, service-card bg-image hover reveal, numbered full-screen nav, badge pills above section headings). Every string and image on every page is editable via the admin panel — content comes from Supabase, never hardcoded.
+Marketing site (6 pages) + custom admin panel for Glowrithm Media, a social media marketing agency (client: Shailendra Singh). **v2**: black-dominant theme with red primary + yellow secondary accent, styled to closely mirror ganesyx.com's animation/interaction patterns (dual-direction CSS marquees, mega-menu with hover-swap thumbnail, service-card bg-image hover reveal, numbered full-screen nav, badge pills above section headings). Every string and image on every page is editable via the admin panel — content comes from Supabase, never hardcoded.
 
 ## Tech stack (as installed)
 - Next.js 16.3.0, App Router, TypeScript, `src/` dir, `@/*` import alias
