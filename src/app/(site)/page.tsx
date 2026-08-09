@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import HeroImage from "@/components/ui/HeroImage";
+import HeroLayeredBackground from "@/components/ui/HeroLayeredBackground";
 import Marquee from "@/components/ui/Marquee";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import StatCounter from "@/components/ui/StatCounter";
@@ -58,11 +58,9 @@ export default async function Home() {
     <>
       {/* 1. Hero */}
       <section className="relative flex min-h-[92vh] items-end overflow-hidden bg-bgprimary">
-        <div className="absolute inset-0">
-          {hero?.background_image_url && <HeroImage src={hero.background_image_url} />}
-          <div className="absolute inset-0 bg-linear-to-t from-bgprimary via-bgprimary/55 to-bgprimary/20" />
-          <div className="absolute inset-0 bg-linear-to-r from-bgprimary/50 via-transparent to-bgprimary/30" />
-        </div>
+        {hero?.background_image_url && (
+          <HeroLayeredBackground baseSrc={hero.background_image_url} />
+        )}
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-20 pt-40 md:px-10 md:pb-28">
           <ScrollReveal>
@@ -105,7 +103,7 @@ export default async function Home() {
             {trustLogos.slice(0, Math.ceil(trustLogos.length / 2)).map((logo) => (
               <div
                 key={logo.id}
-                className="mx-8 flex shrink-0 items-center opacity-60 grayscale transition-all duration-300 hover:opacity-100 hover:grayscale-0"
+                className="mx-8 flex shrink-0 items-center opacity-60 grayscale transition-all duration-300 hover:-translate-y-1 hover:opacity-100 hover:grayscale-0"
               >
                 <Image src={logo.image_url} alt={logo.alt_text ?? ""} width={165} height={30} />
               </div>
@@ -115,7 +113,7 @@ export default async function Home() {
             {trustLogos.slice(Math.ceil(trustLogos.length / 2)).map((logo) => (
               <div
                 key={logo.id}
-                className="mx-8 flex shrink-0 items-center opacity-60 grayscale transition-all duration-300 hover:opacity-100 hover:grayscale-0"
+                className="mx-8 flex shrink-0 items-center opacity-60 grayscale transition-all duration-300 hover:-translate-y-1 hover:opacity-100 hover:grayscale-0"
               >
                 <Image src={logo.image_url} alt={logo.alt_text ?? ""} width={165} height={30} />
               </div>
@@ -300,12 +298,15 @@ export default async function Home() {
                 {whyChooseBlocks.map((block, i) => (
                   <div
                     key={block.id}
-                    className="rounded-2xl border border-bordercustom bg-bgcard p-6"
+                    className="group relative overflow-hidden rounded-2xl border border-bordercustom bg-bgcard p-6 transition-all duration-400 ease-out hover:-translate-y-1.5 hover:border-redprimary hover:shadow-xl hover:shadow-redprimary/15"
                   >
-                    <span className="font-heading text-xs font-bold text-yellowaccent">
+                    <span className="font-heading text-xs font-bold text-yellowaccent transition-transform duration-400 ease-out group-hover:scale-125">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <DynamicIcon name={block.icon_name} className="mt-3 text-redprimary" />
+                    <DynamicIcon
+                      name={block.icon_name}
+                      className="mt-3 text-redprimary transition-transform duration-400 ease-out group-hover:-rotate-6 group-hover:scale-110"
+                    />
                     <h3 className="mt-3 font-heading text-base font-semibold text-textprimary">
                       {block.title}
                     </h3>

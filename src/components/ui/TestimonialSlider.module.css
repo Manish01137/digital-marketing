@@ -1,9 +1,50 @@
 .wrapper {
   position: relative;
+  max-width: 640px;
+}
+
+.watermark {
+  position: absolute;
+  top: -2.5rem;
+  left: -1.5rem;
+  width: 5rem;
+  height: 5rem;
+  color: var(--yellow-accent);
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.stackArea {
+  position: relative;
+}
+
+.ghostCard {
+  position: absolute;
+  inset: 0;
+  border-radius: 1.25rem;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  pointer-events: none;
+}
+
+.ghostCard[data-ghost="1"] {
+  transform: translate(14px, 14px) rotate(2deg);
+  opacity: 0.55;
+  z-index: 0;
+}
+
+.ghostCard[data-ghost="2"] {
+  transform: translate(26px, 26px) rotate(-2.5deg);
+  opacity: 0.3;
+  z-index: -1;
 }
 
 .track {
+  position: relative;
+  z-index: 1;
   overflow: hidden;
+  border-radius: 1.25rem;
 }
 
 .card {
@@ -11,7 +52,6 @@
   border: 1px solid var(--border);
   border-radius: 1.25rem;
   padding: 2.5rem;
-  max-width: 640px;
 }
 
 .stars {
@@ -36,6 +76,7 @@
 }
 
 .avatar {
+  position: relative;
   width: 48px;
   height: 48px;
   border-radius: 999px;
@@ -47,6 +88,7 @@
   color: var(--text-secondary);
   font-weight: 700;
   flex-shrink: 0;
+  border: 1px solid var(--border);
 }
 
 .name {
@@ -64,10 +106,43 @@
   color: var(--yellow-accent);
 }
 
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1.75rem;
+  position: relative;
+  z-index: 1;
+}
+
+.dots {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: none;
+  background: var(--border);
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.25s ease, width 0.25s ease;
+}
+
+.dot:hover {
+  background: var(--text-secondary);
+}
+
+.dot[data-active="true"] {
+  background: var(--red-primary);
+  width: 22px;
+}
+
 .nav {
   display: flex;
   gap: 0.75rem;
-  margin-top: 2rem;
 }
 
 .navButton {
@@ -81,11 +156,12 @@
   background: transparent;
   color: var(--text-primary);
   cursor: pointer;
-  transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+  transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease, transform 0.25s ease;
 }
 
 .navButton:hover {
   border-color: var(--red-primary);
   color: var(--red-primary);
   background: var(--red-glow);
+  transform: translateY(-2px);
 }

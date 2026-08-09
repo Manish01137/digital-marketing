@@ -14,7 +14,7 @@
   text-align: left;
   cursor: pointer;
   color: var(--text-primary);
-  font-family: var(--font-satoshi);
+  font-family: var(--font-system);
   font-size: 1.05rem;
   font-weight: 700;
 }

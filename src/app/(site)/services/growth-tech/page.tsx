@@ -8,7 +8,7 @@ import ScrollReveal from "@/components/ui/ScrollReveal";
 import CtaStrip from "@/components/ui/CtaStrip";
 import Badge from "@/components/ui/Badge";
 import Accordion from "@/components/ui/Accordion";
-import DynamicIcon from "@/components/ui/DynamicIcon";
+import ValueBlockCard from "@/components/ui/ValueBlockCard";
 import {
   getFaqs,
   getPageHero,
@@ -81,15 +81,12 @@ export default async function GrowthTechServicesPage() {
             </h2>
             <ScrollReveal stagger className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {whyChooseBlocks.map((block) => (
-                <div key={block.id} className="rounded-2xl border border-bordercustom bg-bgcard p-6">
-                  <DynamicIcon name={block.icon_name} className="text-redprimary" />
-                  <h3 className="mt-4 font-heading text-base font-semibold text-textprimary">
-                    {block.title}
-                  </h3>
-                  {block.description && (
-                    <p className="mt-2 text-sm text-textsecondary">{block.description}</p>
-                  )}
-                </div>
+                <ValueBlockCard
+                  key={block.id}
+                  icon={block.icon_name}
+                  title={block.title}
+                  description={block.description}
+                />
               ))}
             </ScrollReveal>
           </div>
@@ -103,7 +100,7 @@ export default async function GrowthTechServicesPage() {
             {techLogos.map((logo) => (
               <div
                 key={logo.id}
-                className="mx-8 flex shrink-0 items-center gap-2 opacity-70 transition-opacity duration-300 hover:opacity-100"
+                className="mx-8 flex shrink-0 items-center gap-2 opacity-70 transition-all duration-300 hover:-translate-y-1 hover:opacity-100"
               >
                 <Image src={logo.image_url} alt="" width={28} height={28} />
                 {logo.label && (

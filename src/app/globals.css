@@ -22,7 +22,14 @@
   --text-muted: #666666;
   --border: #222222;
 
-  --font-satoshi: "Satoshi", sans-serif;
+  /* Apple's actual system-font stack rather than a self-hosted substitute —
+     -apple-system/BlinkMacSystemFont resolve to real San Francisco on
+     Mac/iOS/Safari (zero licensing risk: we're not shipping any font file,
+     just referencing the OS's own UI font, same as apple.com's own
+     fallback chain). Segoe UI / Roboto give an equivalent native-premium
+     feel on Windows / Android. */
+  --font-system: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --marquee-duration: 35s;
 
   color-scheme: dark;
@@ -42,14 +49,14 @@
   --color-textmuted: var(--text-muted);
   --color-bordercustom: var(--border);
 
-  --font-heading: var(--font-satoshi);
-  --font-body: var(--font-satoshi);
+  --font-heading: var(--font-system);
+  --font-body: var(--font-system);
 }
 
 body {
   background: var(--bg-primary);
   color: var(--text-primary);
-  font-family: var(--font-satoshi);
+  font-family: var(--font-system);
 }
 
 ::selection {
@@ -65,5 +72,14 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* CustomCursor only ever adds this class on fine-pointer, motion-OK devices
+   (see the component) — the media query here is just defense in depth. */
+@media (hover: hover) and (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active * {
+    cursor: none !important;
   }
 }

@@ -10,7 +10,7 @@ Marketing site (6 pages) + custom admin panel for Emberyx, a social media market
 - **Styling: Tailwind CSS v4 for layout/spacing utilities in page & section files ONLY. Component-level visual styling (colors, hover states, animations) lives in `.module.css` files** using the raw CSS custom properties declared in `globals.css` `:root` (`--bg-primary`, `--red-primary`, `--yellow-accent`, etc.) — this is a deliberate v2 architecture split, not accidental mixing. Tailwind's `@theme` block aliases the same `:root` variables into utility classes (`bg-bgprimary`, `text-yellowaccent`, ...) so both systems share one source of truth.
 - Framer Motion — hover/menu/scroll-reveal animation, modal enter/exit
 - **Pure CSS `@keyframes` for marquees** (no GSAP — v1 used GSAP, v2 switched to match ganesyx.com's actual implementation: duplicate `aria-hidden` track + `animation: scroll var(--marquee-duration) linear infinite`, paused via `animation-play-state` on hover)
-- **Satoshi font via Fontshare's hosted CDN** (`<link>` in `app/layout.tsx` head, NOT `next/font/local`) — self-hosting Satoshi's `.woff2` files requires written consent from the foundry (ITF) per Fontshare's license; loading from Fontshare's own CDN avoids that ambiguity entirely while using the identical font. Single family for both headings and body (`--font-satoshi`, weights 400/500/700/900).
+- **Apple's system-font stack** (`-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, ...` — `--font-system` in `globals.css`), NOT a self-hosted or CDN-loaded font file. v3 swapped off Satoshi/Fontshare per client request for "the Apple website font": actual SF Pro is proprietary and licensed only for Apple-platform software, not general web embedding, so instead of shipping a substitute font file we reference the OS's own UI font — real San Francisco renders on Mac/iOS/Safari with zero licensing exposure (no font file distributed by us at all), Segoe UI/Roboto give an equivalent native-premium fallback elsewhere. Same family for headings and body.
 - `@supabase/supabase-js` + `@supabase/ssr` — Postgres, Storage, Auth
 - lucide-react for icons (note: brand/social icons like Instagram/LinkedIn/YouTube were removed from lucide-react — self-hosted SVGs in `public/images/social/` and `public/images/tech/` instead, sourced via simple-icons CDN)
 - Deploy target: Vercel
@@ -33,9 +33,9 @@ Confirmed against `node_modules/next/dist/docs/` (Next 16.3). Do not use Next.js
 --bg-card-hover: #1E1E1E
 --text-primary: #FFFFFF     --text-secondary: #9A9A9A   --text-muted: #666666
 --border: #222222
---font-satoshi: 'Satoshi', sans-serif      --marquee-duration: 35s
+--font-system: -apple-system, BlinkMacSystemFont, ...   --marquee-duration: 35s
 ```
-**Color usage rules**: Red = primary action (CTAs, active nav, links, ticker band). Yellow = secondary highlight only (badge pills, stat suffixes, ticker dots, star ratings, highlighted borders) — never a large fill. Black = everything else. Type scale: H1 56–72px / H2 36–44px / H3 22–28px / body 16–18px, weight 700–900 headings / 400–500 body, all Satoshi.
+**Color usage rules**: Red = primary action (CTAs, active nav, links, ticker band). Yellow = secondary highlight only (badge pills, stat suffixes, ticker dots, star ratings, highlighted borders) — never a large fill. Black = everything else. Type scale: H1 56–72px / H2 36–44px / H3 22–28px / body 16–18px, weight 700–900 headings / 400–500 body, all `--font-system`.
 
 ## Supabase schema — v1 → v2 migration
 The live Supabase project was seeded under v1 this morning; v2 **extends it in place** (`supabase/migration_v2.sql`, run once via SQL Editor after v1's `schema.sql`+`seed.sql`) rather than dropping anything — user's explicit choice. `supabase/schema.sql` reflects the full from-scratch schema for future fresh installs; `migration_v2.sql` is the ALTER-only patch actually applied to the live project.

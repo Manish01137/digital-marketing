@@ -25,7 +25,12 @@ export interface SiteSettings {
   ticker_text: string | null;
   nav_cta_text: string | null;
   contact_form_recipient_email: string | null;
+  color_primary: string;
+  color_secondary: string;
+  font_family: FontFamilyKey;
 }
+
+export type FontFamilyKey = "system" | "inter" | "poppins" | "sora" | "spacegrotesk" | "manrope";
 
 export interface PageHero {
   id: string;

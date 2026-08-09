@@ -49,7 +49,7 @@ export default function PortfolioCard({ item, onClick, href }: PortfolioCardProp
   );
 
   const className =
-    "group relative block aspect-4/5 w-full overflow-hidden rounded-2xl border border-bordercustom bg-bgcard text-left";
+    "group relative block aspect-4/5 w-full overflow-hidden rounded-2xl border border-bordercustom bg-bgcard text-left transition-all duration-400 ease-out hover:-translate-y-1.5 hover:border-redprimary hover:shadow-2xl hover:shadow-redprimary/20";
 
   if (href) {
     return (

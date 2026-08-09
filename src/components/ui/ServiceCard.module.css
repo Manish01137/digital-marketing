@@ -10,6 +10,13 @@
   background: var(--bg-card);
   overflow: hidden;
   isolation: isolate;
+  transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: var(--red-primary);
+  box-shadow: 0 20px 40px -20px var(--red-glow);
 }
 
 .bgImage {
@@ -48,7 +55,11 @@
   background: var(--red-glow);
   color: var(--red-primary);
   margin-bottom: 1.25rem;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.3s ease, transform 0.4s ease;
+}
+
+.card:hover .icon {
+  transform: rotate(-8deg) scale(1.08);
 }
 
 .title {

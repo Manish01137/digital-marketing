@@ -6,7 +6,8 @@ import Marquee from "@/components/ui/Marquee";
 import CtaStrip from "@/components/ui/CtaStrip";
 import Badge from "@/components/ui/Badge";
 import Accordion from "@/components/ui/Accordion";
-import DynamicIcon from "@/components/ui/DynamicIcon";
+import ValueBlockCard from "@/components/ui/ValueBlockCard";
+import ProcessTimeline from "@/components/ui/ProcessTimeline";
 import {
   getFaqs,
   getPageHero,
@@ -79,15 +80,12 @@ export default async function CreativeServicesPage() {
             </h2>
             <ScrollReveal stagger className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {whyChooseBlocks.map((block) => (
-                <div key={block.id} className="rounded-2xl border border-bordercustom bg-bgcard p-6">
-                  <DynamicIcon name={block.icon_name} className="text-redprimary" />
-                  <h3 className="mt-4 font-heading text-base font-semibold text-textprimary">
-                    {block.title}
-                  </h3>
-                  {block.description && (
-                    <p className="mt-2 text-sm text-textsecondary">{block.description}</p>
-                  )}
-                </div>
+                <ValueBlockCard
+                  key={block.id}
+                  icon={block.icon_name}
+                  title={block.title}
+                  description={block.description}
+                />
               ))}
             </ScrollReveal>
           </div>
@@ -102,28 +100,7 @@ export default async function CreativeServicesPage() {
             <h2 className="mt-5 font-heading text-3xl font-bold text-textprimary md:text-4xl">
               From Brief to Delivery
             </h2>
-            <ScrollReveal
-              stagger
-              className="relative mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4"
-            >
-              <div
-                aria-hidden="true"
-                className="absolute top-5 right-0 left-0 hidden h-px bg-bordercustom lg:block"
-              />
-              {processSteps.map((step) => (
-                <div key={step.id} className="relative">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full border border-redprimary bg-bgprimary font-heading text-sm font-bold text-redprimary">
-                    {String(step.step_number).padStart(2, "0")}
-                  </div>
-                  <h3 className="mt-4 font-heading text-lg font-semibold text-textprimary">
-                    {step.title}
-                  </h3>
-                  {step.description && (
-                    <p className="mt-2 text-sm text-textsecondary">{step.description}</p>
-                  )}
-                </div>
-              ))}
-            </ScrollReveal>
+            <ProcessTimeline steps={processSteps} />
           </div>
         </section>
       )}
