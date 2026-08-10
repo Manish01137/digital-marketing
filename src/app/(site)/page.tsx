@@ -360,11 +360,13 @@ export default async function Home() {
       {/* 9. Testimonials */}
       {testimonials.length > 0 && (
         <section className="mx-auto max-w-7xl px-6 py-24 md:px-10">
-          <Badge>Success Stories</Badge>
-          <h2 className="mt-5 font-heading text-3xl font-bold text-textprimary md:text-4xl">
-            What Clients Say
-          </h2>
-          <div className="mt-10">
+          <div className="text-center">
+            <Badge>Success Stories</Badge>
+            <h2 className="mt-5 font-heading text-3xl font-bold text-textprimary md:text-4xl">
+              What Clients Say
+            </h2>
+          </div>
+          <div className="mt-10 flex justify-center">
             <TestimonialSlider testimonials={testimonials} />
           </div>
         </section>
