@@ -13,7 +13,7 @@ Marketing site (6 pages) + custom admin panel for Glowrithm Media, a social medi
 - **Apple's system-font stack** (`-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, ...` — `--font-system` in `globals.css`), NOT a self-hosted or CDN-loaded font file. v3 swapped off Satoshi/Fontshare per client request for "the Apple website font": actual SF Pro is proprietary and licensed only for Apple-platform software, not general web embedding, so instead of shipping a substitute font file we reference the OS's own UI font — real San Francisco renders on Mac/iOS/Safari with zero licensing exposure (no font file distributed by us at all), Segoe UI/Roboto give an equivalent native-premium fallback elsewhere. Same family for headings and body.
 - `@supabase/supabase-js` + `@supabase/ssr` — Postgres, Storage, Auth
 - lucide-react for icons (note: brand/social icons like Instagram/LinkedIn/YouTube were removed from lucide-react — self-hosted SVGs in `public/images/social/` and `public/images/tech/` instead, sourced via simple-icons CDN)
-- Deploy target: Vercel
+- Deploy target: Netlify (`@netlify/plugin-nextjs`, config in `netlify.toml`). `proxy.ts` runs on Netlify Edge Functions/Node per the plugin's middleware handling — no code changes needed vs. Vercel.
 
 ## IMPORTANT: this Next.js version has breaking changes vs. training data
 Confirmed against `node_modules/next/dist/docs/` (Next 16.3). Do not use Next.js 14/15 patterns from memory.
