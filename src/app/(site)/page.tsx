@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -24,6 +25,24 @@ import {
   getTrustLogos,
   getValueBlocks,
 } from "@/lib/supabase/queries";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const hero = await getPageHero("home");
+  const title = hero?.headline ?? "Glowrithm Media — Social Media Marketing Agency";
+  const description =
+    hero?.subheadline ??
+    "Creative content and growth technology, under one roof. Glowrithm Media is a social media marketing agency based in Gwalior, Madhya Pradesh.";
+  return {
+    // Headline already includes the brand name, so bypass the "%s | Glowrithm
+    // Media" template with an absolute title to avoid "Glowrithm Media ... |
+    // Glowrithm Media" in the tab title.
+    title: { absolute: title },
+    description,
+    alternates: { canonical: "/" },
+    openGraph: { title, description, url: "/" },
+    twitter: { title, description },
+  };
+}
 
 export default async function Home() {
   const [

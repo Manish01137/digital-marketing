@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Quote } from "lucide-react";
@@ -15,6 +16,23 @@ import {
   getTeamMembers,
   getValueBlocks,
 } from "@/lib/supabase/queries";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const hero = await getPageHero("about");
+  const title = hero?.headline ?? "About Glowrithm Media";
+  const description =
+    hero?.subheadline ??
+    "Glowrithm Media is a social media marketing agency based in Gwalior, Madhya Pradesh, built to move brands forward — one launch, one campaign, one result at a time.";
+  return {
+    // Headline already includes the brand name ("We're Glowrithm Media."),
+    // so bypass the "%s | Glowrithm Media" template with an absolute title.
+    title: { absolute: title },
+    description,
+    alternates: { canonical: "/about" },
+    openGraph: { title, description, url: "/about" },
+    twitter: { title, description },
+  };
+}
 
 export default async function AboutPage() {
   const [hero, about, approachBlocks, team, stats, missionVision, values] = await Promise.all([

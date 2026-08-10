@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { createClient, createServiceClient } from "./server";
 import type {
   AboutContent,
@@ -33,15 +34,17 @@ async function safe<T>(run: () => Promise<T>, fallback: T): Promise<T> {
   }
 }
 
-export async function getSiteSettings(): Promise<SiteSettings | null> {
+// Cached per-request: layout, Header, Footer, and generateMetadata each ask
+// for these independently, so this dedupes them to a single Supabase call.
+export const getSiteSettings = cache(async (): Promise<SiteSettings | null> => {
   return safe(async () => {
     const supabase = await createClient();
     const { data } = await supabase.from("site_settings").select("*").limit(1).maybeSingle();
     return data;
   }, null);
-}
+});
 
-export async function getPageHero(pageKey: PageKey): Promise<PageHero | null> {
+export const getPageHero = cache(async (pageKey: PageKey): Promise<PageHero | null> => {
   return safe(async () => {
     const supabase = await createClient();
     const { data } = await supabase
@@ -51,7 +54,7 @@ export async function getPageHero(pageKey: PageKey): Promise<PageHero | null> {
       .maybeSingle();
     return data;
   }, null);
-}
+});
 
 export async function getStats(pageKey: PageKey): Promise<Stat[]> {
   return safe(async () => {

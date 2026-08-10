@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -17,6 +18,21 @@ import {
   getTechLogos,
   getValueBlocks,
 } from "@/lib/supabase/queries";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const hero = await getPageHero("services-growth-tech");
+  const title = hero?.headline ?? "Growth & Technology Services";
+  const description =
+    hero?.subheadline ??
+    "Paid ads, funnels, and product builds engineered for measurable growth — from Glowrithm Media, Gwalior.";
+  return {
+    title,
+    description,
+    alternates: { canonical: "/services/growth-tech" },
+    openGraph: { title, description, url: "/services/growth-tech" },
+    twitter: { title, description },
+  };
+}
 
 export default async function GrowthTechServicesPage() {
   const [hero, services, techLogos, results, whyChooseBlocks, faqs] = await Promise.all([

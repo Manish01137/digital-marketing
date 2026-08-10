@@ -1,7 +1,23 @@
+import type { Metadata } from "next";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 import ContactForm from "./ContactForm";
 import { getPageHero, getServices, getSiteSettings } from "@/lib/supabase/queries";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const hero = await getPageHero("contact");
+  const title = hero?.headline ?? "Contact Glowrithm Media";
+  const description =
+    hero?.subheadline ??
+    "Get in touch with Glowrithm Media — City Centre, Gwalior, Madhya Pradesh. Book a free strategy call for creative content and growth marketing.";
+  return {
+    title,
+    description,
+    alternates: { canonical: "/contact" },
+    openGraph: { title, description, url: "/contact" },
+    twitter: { title, description },
+  };
+}
 
 export default async function ContactPage() {
   const [hero, siteSettings, creativeServices, growthTechServices] = await Promise.all([

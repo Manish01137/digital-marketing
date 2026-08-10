@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Quote, Star } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 import CtaStrip from "@/components/ui/CtaStrip";
@@ -13,6 +14,21 @@ import {
   getStats,
   getTestimonials,
 } from "@/lib/supabase/queries";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const hero = await getPageHero("portfolio");
+  const title = hero?.headline ?? "Our Work";
+  const description =
+    hero?.subheadline ??
+    "Real campaigns, real results — browse Glowrithm Media's portfolio of creative and growth work across industries.";
+  return {
+    title,
+    description,
+    alternates: { canonical: "/portfolio" },
+    openGraph: { title, description, url: "/portfolio" },
+    twitter: { title, description },
+  };
+}
 
 export default async function PortfolioPage() {
   const [hero, items, stats, testimonials, industries] = await Promise.all([

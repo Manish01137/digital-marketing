@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import PageHero from "@/components/ui/PageHero";
 import ServiceBlock from "@/components/ui/ServiceBlock";
@@ -16,6 +17,21 @@ import {
   getServices,
   getValueBlocks,
 } from "@/lib/supabase/queries";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const hero = await getPageHero("services-creative");
+  const title = hero?.headline ?? "Creative & Content Services";
+  const description =
+    hero?.subheadline ??
+    "Content that doesn't just look good — it performs. Reels, brand shoots, and full creative production from Glowrithm Media, Gwalior.";
+  return {
+    title,
+    description,
+    alternates: { canonical: "/services/creative" },
+    openGraph: { title, description, url: "/services/creative" },
+    twitter: { title, description },
+  };
+}
 
 export default async function CreativeServicesPage() {
   const [hero, services, processSteps, featuredWork, whyChooseBlocks, faqs] = await Promise.all([
